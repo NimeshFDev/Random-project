@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumina - The Future of Intelligence</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS (via CDN for instant setup) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#CFFFDC', // Mint Green (High Contrast)
+                        secondary: '#68BA7F', // Fresh Green
+                        accent: '#2E6F40', // Deep Forest
+                        dark: '#253D2C', // Darkest Jungle Green
+                        'dark-lighter': '#2a4a35', // Slightly lighter jungle for cards (Custom mix between dark and accent)
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'slide-up': 'slideUp 0.8s ease-out forwards',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="bg-dark text-white overflow-x-hidden selection:bg-primary selection:text-white">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-300" id="navbar">
+        <div class="absolute inset-0 bg-dark/70 backdrop-blur-md border-b border-white/10"></div>
+        <div class="container mx-auto px-6 py-4 relative flex justify-between items-center">
+            <a href="#" class="text-2xl font-display font-bold tr-gradient">Lumina<span
+                    class="text-primary">.ai</span></a>
+
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#features"
+                    class="text-sm font-medium text-gray-300 hover:text-white transition-colors">Features</a>
+                <a href="#demo" class="text-sm font-medium text-gray-300 hover:text-white transition-colors">How it
+                    Works</a>
+                <a href="#pricing"
+                    class="text-sm font-medium text-gray-300 hover:text-white transition-colors">Pricing</a>
+                <a href="#testimonials"
+                    class="text-sm font-medium text-gray-300 hover:text-white transition-colors">Reviews</a>
+            </div>
+
+            <div class="hidden md:flex items-center space-x-4">
+                <a href="login.html" class="text-sm font-medium text-gray-300 hover:text-white transition-colors">Log
+                    In</a>
+                <a href="signup.html"
+                    class="px-5 py-2.5 rounded-full bg-gradient-to-r from-primary to-accent hover:from-accent hover:to-primary text-white text-sm font-semibold shadow-lg shadow-primary/25 transition-all hover:scale-105">Get
+                    Started</a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-white focus:outline-none">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu"
+            class="fixed inset-0 z-40 bg-dark/95 backdrop-blur-xl transform translate-x-full transition-transform duration-300 flex flex-col justify-center items-center space-y-8 md:hidden">
+            <button id="close-menu-btn" class="absolute top-6 right-6 text-white text-3xl">&times;</button>
+            <a href="#features"
+                class="text-2xl font-display font-medium text-white hover:text-primary transition-colors">Features</a>
+            <a href="#demo"
+                class="text-2xl font-display font-medium text-white hover:text-primary transition-colors">How it
+                Works</a>
+            <a href="#pricing"
+                class="text-2xl font-display font-medium text-white hover:text-primary transition-colors">Pricing</a>
+            <a href="signup.html"
+                class="px-8 py-3 rounded-full bg-gradient-to-r from-primary to-accent text-white font-semibold text-lg shadow-lg shadow-primary/25">Get
+                Started</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 md:pt-48 md:pb-32 overflow-hidden">
+        <!-- Background Glows -->
+        <div
+            class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[500px] bg-primary/20 rounded-full blur-[120px] -z-10 animate-pulse-slow">
+        </div>
+        <div class="absolute bottom-0 right-0 w-[600px] h-[600px] bg-secondary/10 rounded-full blur-[100px] -z-10">
+        </div>
+
+        <div class="container mx-auto px-6 text-center">
+            <div class="inline-flex items-center px-3 py-1 rounded-full border border-white/10 bg-white/5 backdrop-blur-sm mb-8 animate-slide-up"
+                style="animation-delay: 0.1s;">
+                <span class="flex h-2 w-2 rounded-full bg-green-400 mr-2"></span>
+                <span class="text-xs font-medium text-gray-300 uppercase tracking-wider">v2.0 is now live</span>
+            </div>
+
+            <h1 class="text-5xl md:text-7xl font-display font-bold leading-tight mb-6 animate-slide-up"
+                style="animation-delay: 0.2s;">
+                Unleash the Power of <br>
+                <span
+                    class="text-transparent bg-clip-text bg-gradient-to-r from-primary via-accent to-secondary">Artificial
+                    Intelligence</span>
+            </h1>
+
+            <p class="text-lg md:text-xl text-gray-300 max-w-2xl mx-auto mb-10 animate-slide-up"
+                style="animation-delay: 0.3s;">
+                Experience the next generation of AI-driven analytics. Optimize your workflow, automate tedious tasks,
+                and unlock hidden insights in seconds.
+            </p>
+
+            <div class="flex flex-col sm:flex-row justify-center items-center space-y-4 sm:space-y-0 sm:space-x-4 animate-slide-up"
+                style="animation-delay: 0.4s;">
+                <a href="signup.html"
+                    class="px-8 py-4 rounded-full bg-white text-dark font-bold hover:bg-gray-100 transition-all hover:scale-105 shadow-[0_0_20px_rgba(255,255,255,0.3)] w-full sm:w-auto">Start
+                    Free Trial</a>
+                <a href="#demo"
+                    class="px-8 py-4 rounded-full border border-white/20 hover:bg-white/10 text-white font-medium transition-all backdrop-blur-sm flex items-center justify-center w-full sm:w-auto group">
+                    <i data-lucide="play-circle" class="w-5 h-5 mr-2 group-hover:text-primary transition-colors"></i>
+                    Watch Demo
+                </a>
+            </div>
+
+            <!-- Hero Image / Dashboard Mockup -->
+            <div class="mt-20 relative animate-slide-up" style="animation-delay: 0.6s;">
+                <div class="absolute inset-0 bg-gradient-to-t from-dark via-transparent to-transparent z-10"></div>
+                <!-- Glassmorphism Container mimicking a dashboard -->
+                <div
+                    class="mx-auto max-w-5xl bg-dark-lighter/50 backdrop-blur-xl border border-white/10 rounded-xl overflow-hidden shadow-2xl transform hover:scale-[1.01] transition-transform duration-500">
+                    <div class="flex items-center space-x-2 px-4 py-3 bg-white/5 border-b border-white/5">
+                        <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                        <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                        <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                    </div>
+                    <!-- Mockup Content (Can be an image or coded UI) -->
+                    <div class="p-8 grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
+                        <!-- Sidebar -->
+                        <div class="hidden md:block col-span-1 space-y-4">
+                            <div class="h-4 w-24 bg-white/10 rounded animate-pulse"></div>
+                            <div class="h-8 w-full bg-white/5 rounded"></div>
+                            <div class="h-8 w-full bg-white/5 rounded"></div>
+                            <div class="h-8 w-full bg-white/5 rounded"></div>
+                            <div
+                                class="mt-8 h-32 w-full bg-gradient-to-br from-primary/20 to-accent/20 rounded-lg border border-white/5 p-4">
+                                <div class="h-full flex items-center justify-center text-primary/50">Analytics Graph
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Main Content -->
+                        <div class="col-span-2 space-y-6">
+                            <div class="flex justify-between">
+                                <div class="h-8 w-48 bg-white/10 rounded"></div>
+                                <div class="h-8 w-8 bg-white/10 rounded-full"></div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="h-24 bg-white/5 rounded-lg border border-white/5 p-4">
+                                    <div class="text-gray-400 text-sm">Total users</div>
+                                    <div class="text-2xl font-bold mt-2 text-white">12,450</div>
+                                </div>
+                                <div class="h-24 bg-white/5 rounded-lg border border-white/5 p-4">
+                                    <div class="text-gray-400 text-sm">Active Sessions</div>
+                                    <div class="text-2xl font-bold mt-2 text-accent">3,201</div>
+                                </div>
+                            </div>
+                            <div
+                                class="h-48 bg-white/5 rounded-lg border border-white/5 flex items-end justify-between p-4 px-8 pb-0 overflow-hidden">
+                                <!-- Bars -->
+                                <div class="w-8 h-16 bg-primary/40 rounded-t"></div>
+                                <div class="w-8 h-24 bg-primary/60 rounded-t"></div>
+                                <div class="w-8 h-32 bg-primary/80 rounded-t"></div>
+                                <div class="w-8 h-20 bg-primary/50 rounded-t"></div>
+                                <div class="w-8 h-40 bg-accent rounded-t shadow-[0_0_15px_rgba(139,92,246,0.5)]"></div>
+                                <div class="w-8 h-28 bg-primary/60 rounded-t"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trusted By -->
+    <section class="py-12 border-y border-white/5 bg-white/[0.02]">
+        <div class="container mx-auto px-6">
+            <p class="text-center text-sm text-gray-500 mb-8 uppercase tracking-widest">Trusted by leading companies</p>
+            <div
+                class="flex flex-wrap justify-center items-center gap-12 md:gap-20 opacity-50 grayscale hover:grayscale-0 transition-all duration-500">
+                <!-- Logos (Using Text for simplicity, can be SVGs) -->
+                <span class="text-xl font-display font-bold text-white flex items-center gap-2"><i
+                        data-lucide="triangle" class="fill-white"></i> VERCEL</span>
+                <span class="text-xl font-display font-bold text-white flex items-center gap-2"><i data-lucide="circle"
+                        class="fill-white"></i> STRIPE</span>
+                <span class="text-xl font-display font-bold text-white flex items-center gap-2"><i data-lucide="square"
+                        class="fill-white"></i> SQUARE</span>
+                <span class="text-xl font-display font-bold text-white flex items-center gap-2"><i data-lucide="hexagon"
+                        class="fill-white"></i> ACME</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-24 relative">
+        <div class="absolute top-1/2 left-0 w-[500px] h-[500px] bg-primary/10 rounded-full blur-[120px] -z-10"></div>
+
+        <div class="container mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="text-3xl md:text-5xl font-display font-bold mb-6">Designed for the <br><span
+                        class="text-gradient">Future Workspace</span></h2>
+                <p class="text-gray-400">Streamline your operations with our cutting-edge toolkit designed for
+                    scalability and performance.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div
+                    class="group p-8 rounded-2xl bg-white/5 border border-white/10 hover:border-primary/50 transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-primary/10">
+                    <div
+                        class="w-14 h-14 rounded-xl bg-primary/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="zap" class="text-primary w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white">Lightning Fast</h3>
+                    <p class="text-gray-300 leading-relaxed">Built on a globally distributed edge network to ensure zero
+                        latency for your customers worldwide.</p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div
+                    class="group p-8 rounded-2xl bg-white/5 border border-white/10 hover:border-accent/50 transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-accent/10">
+                    <div
+                        class="w-14 h-14 rounded-xl bg-accent/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="shield-check" class="text-accent w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white">Bank-Grade Security</h3>
+                    <p class="text-gray-300 leading-relaxed">Enterprise-ready security with SOC2 compliance, end-to-end
+                        encryption, and SSO.</p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div
+                    class="group p-8 rounded-2xl bg-white/5 border border-white/10 hover:border-secondary/50 transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-secondary/10">
+                    <div
+                        class="w-14 h-14 rounded-xl bg-secondary/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="bar-chart-2" class="text-secondary w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white">Real-time Analytics</h3>
+                    <p class="text-gray-300 leading-relaxed">Visualize your data with stunning, interactive charts that
+                        update in real-time.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Large Feature Block (Zig Zag) -->
+    <section class="py-24 bg-dark-lighter/30 relative overflow-hidden">
+        <div class="container mx-auto px-6 space-y-32">
+
+            <!-- Block 1 -->
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="w-full md:w-1/2 relative">
+                    <div class="absolute inset-0 bg-gradient-to-tr from-primary/20 to-transparent blur-3xl -z-10"></div>
+                    <div
+                        class="aspect-video bg-dark-lighter border border-white/10 rounded-xl overflow-hidden shadow-2xl relative group">
+                        <!-- Abstract UI -->
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i data-lucide="layout-dashboard"
+                                class="w-24 h-24 text-gray-700 group-hover:text-primary transition-colors duration-500"></i>
+                        </div>
+                        <!-- Decorative Elements -->
+                        <div class="absolute top-4 left-4 w-2 h-2 bg-red-500 rounded-full"></div>
+                        <div class="absolute top-4 left-8 w-2 h-2 bg-yellow-500 rounded-full"></div>
+                        <div class="absolute bottom-4 right-4 text-xs text-gray-600 font-mono">system_ready: true</div>
+                    </div>
+                </div>
+                <div class="w-full md:w-1/2">
+                    <h3 class="text-primary font-bold uppercase tracking-wider mb-2">Workflow Automation</h3>
+                    <h2 class="text-3xl md:text-4xl font-display font-bold mb-6">Automate your tasks <br>without writing
+                        code.</h2>
+                    <p class="text-gray-400 mb-8 leading-relaxed">Create complex workflows with our visual drag-and-drop
+                        editor. Connect your favorite tools and let Lumina handle the rest. From email marketing to
+                        database management.</p>
+
+                    <ul class="space-y-4">
+                        <li class="flex items-center text-gray-300">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-primary mr-3"></i> Drag & Drop Interface
+                        </li>
+                        <li class="flex items-center text-gray-300">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-primary mr-3"></i> 500+ Integrations
+                        </li>
+                        <li class="flex items-center text-gray-300">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-primary mr-3"></i> Visual Debugging
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Block 2 (Reversed) -->
+            <div class="flex flex-col md:flex-row-reverse items-center gap-12">
+                <div class="w-full md:w-1/2 relative">
+                    <div class="absolute inset-0 bg-gradient-to-bl from-accent/20 to-transparent blur-3xl -z-10"></div>
+                    <div
+                        class="aspect-square max-w-md mx-auto bg-dark-lighter border border-white/10 rounded-full overflow-hidden shadow-2xl relative flex items-center justify-center animate-float">
+                        <div
+                            class="absolute inset-4 border border-dashed border-white/20 rounded-full animate-[spin_10s_linear_infinite]">
+                        </div>
+                        <div class="text-center">
+                            <div class="text-7xl font-bold text-white mb-2">99%</div>
+                            <div class="text-gray-400 uppercase tracking-widest text-sm">Efficiency</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="w-full md:w-1/2">
+                    <h3 class="text-accent font-bold uppercase tracking-wider mb-2">Smart Insights</h3>
+                    <h2 class="text-3xl md:text-4xl font-display font-bold mb-6">Make data-driven <br>decisions
+                        instantly.</h2>
+                    <p class="text-gray-400 mb-8 leading-relaxed">Stop guessing and start knowing. Our AI engine
+                        analyzes millions of data points to provide you with actionable insights that drive revenue
+                        growth.</p>
+                    <a href="#"
+                        class="text-accent font-bold hover:text-white transition-colors flex items-center group">
+                        Explore Analytics <i data-lucide="arrow-right"
+                            class="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="py-24 relative">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-5xl font-display font-bold text-center mb-16">Loved by Developers</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-white/5 border border-white/10 p-8 rounded-2xl relative">
+                    <i data-lucide="quote" class="absolute top-8 right-8 text-white/10 w-10 h-10"></i>
+                    <p class="text-gray-300 mb-6 italic">"This platform completely changed how we handle our backend
+                        infrastructure. The speed is unmatched."</p>
+                    <div class="flex items-center">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" alt="User"
+                            class="w-10 h-10 rounded-full bg-gray-700 mr-4">
+                        <div>
+                            <h4 class="font-bold text-white">Alex Morgan</h4>
+                            <p class="text-xs text-gray-500">CTO at TechFlow</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div
+                    class="bg-gradient-to-br from-white/10 to-white/5 border border-white/20 p-8 rounded-2xl relative shadow-xl transform md:-translate-y-4">
+                    <i data-lucide="quote" class="absolute top-8 right-8 text-white/10 w-10 h-10"></i>
+                    <div class="flex space-x-1 mb-4">
+                        <i data-lucide="star" class="w-4 h-4 text-yellow-500 fill-yellow-500"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-yellow-500 fill-yellow-500"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-yellow-500 fill-yellow-500"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-yellow-500 fill-yellow-500"></i>
+                        <i data-lucide="star" class="w-4 h-4 text-yellow-500 fill-yellow-500"></i>
+                    </div>
+                    <p class="text-white mb-6 font-medium">"I've used every tool on the market, but Lumina stands out.
+                        It's incredibly intuitive and powerful."</p>
+                    <div class="flex items-center">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Sarah" alt="User"
+                            class="w-10 h-10 rounded-full bg-gray-700 mr-4">
+                        <div>
+                            <h4 class="font-bold text-white">Sarah Jenkins</h4>
+                            <p class="text-xs text-gray-500">Product Designer</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white/5 border border-white/10 p-8 rounded-2xl relative">
+                    <i data-lucide="quote" class="absolute top-8 right-8 text-white/10 w-10 h-10"></i>
+                    <p class="text-gray-300 mb-6 italic">"Customer support is next level. They helped us integrate the
+                        API in under 20 minutes."</p>
+                    <div class="flex items-center">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=John" alt="User"
+                            class="w-10 h-10 rounded-full bg-gray-700 mr-4">
+                        <div>
+                            <h4 class="font-bold text-white">David Chen</h4>
+                            <p class="text-xs text-gray-500">Lead Developer</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-24">
+        <div class="container mx-auto px-6">
+            <div
+                class="bg-gradient-to-r from-primary to-accent rounded-3xl p-12 md:p-20 text-center relative overflow-hidden">
+                <!-- Decorative Circles -->
+                <div
+                    class="absolute top-0 left-0 w-64 h-64 bg-white/10 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2">
+                </div>
+                <div
+                    class="absolute bottom-0 right-0 w-64 h-64 bg-black/10 rounded-full blur-3xl translate-x-1/2 translate-y-1/2">
+                </div>
+
+                <h2 class="text-3xl md:text-5xl font-display font-bold text-white mb-6 relative z-10">Ready to transform
+                    your workflow?</h2>
+                <p class="text-blue-100 text-lg mb-10 max-w-2xl mx-auto relative z-10">Join 10,000+ developers building
+                    the future with Lumina today.</p>
+
+                <div
+                    class="flex flex-col sm:flex-row justify-center items-center space-y-4 sm:space-y-0 sm:space-x-4 relative z-10">
+                    <button onclick="window.location.href='signup.html'"
+                        class="px-8 py-4 bg-white text-primary font-bold rounded-full shadow-xl hover:bg-gray-100 transition-all hover:scale-105">Get
+                        Started Free</button>
+                    <button
+                        class="px-8 py-4 bg-transparent border border-white text-white font-bold rounded-full hover:bg-white/10 transition-all">Contact
+                        Sales</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark border-t border-white/5 pt-16 pb-8">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div class="col-span-1 md:col-span-1">
+                    <a href="#" class="text-2xl font-display font-bold text-white mb-6 block">Lumina<span
+                            class="text-primary">.ai</span></a>
+                    <p class="text-gray-500 text-sm leading-relaxed">
+                        Making intelligence accessible to everyone. Built with passion for the future of web.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-6">Product</h4>
+                    <ul class="space-y-4 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-primary transition-colors">Features</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Integrations</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Pricing</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Changelog</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-6">Company</h4>
+                    <ul class="space-y-4 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-primary transition-colors">About</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Blog</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Careers</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-6">Newsletter</h4>
+                    <form class="flex flex-col space-y-4">
+                        <input type="email" placeholder="Enter your email"
+                            class="bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-primary transition-colors">
+                        <button
+                            class="bg-primary hover:bg-primary/90 text-white font-bold py-3 rounded-lg transition-colors">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-600 text-sm">© 2026 Lumina AI. All rights reserved.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="text-gray-500 hover:text-white transition-colors"><i data-lucide="twitter"
+                            class="w-5 h-5"></i></a>
+                    <a href="#" class="text-gray-500 hover:text-white transition-colors"><i data-lucide="github"
+                            class="w-5 h-5"></i></a>
+                    <a href="#" class="text-gray-500 hover:text-white transition-colors"><i data-lucide="linkedin"
+                            class="w-5 h-5"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>
